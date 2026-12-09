@@ -7,13 +7,7 @@ import {
   Player,
   WIDTH,
 } from "./actors.ts";
-import {
-  BOSS_NAME,
-  ENEMY_STATS,
-  SECTOR_GRACE_TICKS,
-  SECTORS,
-  type Wave,
-} from "./route.ts";
+import { BOSS_NAME, SECTOR_GRACE_TICKS, SECTORS, type Wave } from "./route.ts";
 import { ShmupBoss, ShmupPowerUp, ShmupPrefabSprite } from "./prefab.ts";
 import type { Hud } from "./hud.ts";
 import type { LaunchOptions } from "./main.ts";
@@ -329,13 +323,6 @@ export class GameScene extends Phaser.Scene implements Arena {
         x,
         y,
         "drone",
-        2,
-        100,
-        13,
-        0.015,
-        true,
-        false,
-        x,
         x < WIDTH / 2 ? 1 : -1,
       ),
     );
@@ -442,8 +429,6 @@ export class GameScene extends Phaser.Scene implements Arena {
   }
 
   private spawnWave(wave: Wave, t: number): void {
-    const stats = ENEMY_STATS[wave.kind];
-
     for (let i = 0; i < wave.count; i++) {
       const center = (wave.count - 1) / 2;
       const side = i % 2 === 0 ? 1 : -1;
@@ -476,20 +461,7 @@ export class GameScene extends Phaser.Scene implements Arena {
       if (t !== time) continue;
 
       this.enemies.push(
-        new ShmupPrefabSprite(
-          this,
-          x,
-          y,
-          wave.kind,
-          stats.hp,
-          stats.score,
-          stats.radius,
-          stats.dropChance,
-          stats.canShoot,
-          false,
-          x,
-          side,
-        ),
+        new ShmupPrefabSprite(this, x, y, wave.kind, side),
       );
     }
   }
