@@ -1,4 +1,4 @@
-export type EnemyKind = "drone" | "dart" | "turret" | "lancer";
+import type { EnemyKind } from "./actors.ts";
 
 export type Formation = "line" | "vee" | "column" | "pincer";
 
