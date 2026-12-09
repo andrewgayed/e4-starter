@@ -22,7 +22,7 @@ export interface RunTotals {
   kills: number;
   hits: number;
   continues: number;
-  bossDefeated?: boolean;
+  bossDefeated: boolean;
 }
 
 export interface CutsceneData {
